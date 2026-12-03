@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "547055977247",
+    "project_id": "tabiei-store",
+    "storage_bucket": "tabiei-store.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:547055977247:android:00732ac1cdc3df5f26262a",
+        "android_client_info": {
+          "package_name": "com.example.tabiei_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB2Nutei5O7eyNlc90A6NK_anSqkTqDT1w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

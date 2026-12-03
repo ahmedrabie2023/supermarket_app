@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>باركود تحميل التطبيق - سوبر ماركت</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  body{margin:0;padding:24px;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#f6f8f5;text-align:center;color:#222}
+  .card{background:#fff;border-radius:24px;padding:28px 24px;width:min(92vw,420px);margin:0 auto;box-shadow:0 6px 24px rgba(0,0,0,.08)}
+  .logo{width:72px;height:72px;margin:0 auto 10px;border-radius:20px;background:linear-gradient(135deg,#43A047,#1B5E20);display:flex;align-items:center;justify-content:center;font-size:38px}
+  h1{margin:0 0 16px;font-size:26px}
+  #qr{display:flex;justify-content:center;margin:8px 0 14px}
+  #qr img,#qr canvas{width:320px;height:320px;max-width:100%}
+  .url{font-size:12px;color:#888;direction:ltr;word-break:break-all}
+  .actions{margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .btn{background:#2E7D32;color:#fff;border:0;border-radius:12px;padding:12px 18px;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer}
+  @media print{.actions{display:none}body{background:#fff}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">🧺</div>
+  <h1>سوبر ماركت</h1>
+  <div id="qr"></div>
+  <p>امسح الباركود لتحميل التطبيق</p>
+  <div class="url" id="url"></div>
+</div>
+<div class="actions">
+  <a id="dl" class="btn" download="supermarket-qr.png" href="#">تحميل صورة الباركود</a>
+  <button class="btn" onclick="window.print()">طباعة</button>
+</div>
+<script>
+  const url = location.origin + '/download.html';
+  document.getElementById('url').textContent = url;
+  new QRCode(document.getElementById('qr'), {text: url, width: 1024, height: 1024, correctLevel: QRCode.CorrectLevel.H});
+  setTimeout(function(){
+    var c = document.querySelector('#qr canvas');
+    if (c) document.getElementById('dl').href = c.toDataURL('image/png');
+  }, 500);
+</script>
+</body>
+</html>
